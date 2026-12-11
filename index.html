@@ -123,7 +123,7 @@ footer{color:var(--muted);font-size:.86rem;border-top:1px solid var(--rule);padd
   </section>
 
   <footer>
-    Counts come from YouTube auto-captions of the 21 most recent uploads on the Pivot channel as of 25 November 2026. Captions do not label speakers, so a few hits belong to Kara or a guest. Unofficial fan parody. Not affiliated with Pivot, Vox Media, Scott Galloway or Kara Swisher.
+    Counts come from YouTube auto-captions of the 21 most recent uploads on the Pivot channel as of 11 December 2026. Captions do not label speakers, so a few hits belong to Kara or a guest. Unofficial fan parody. Not affiliated with Pivot, Vox Media, Scott Galloway or Kara Swisher.
   </footer>
 </div>
 
@@ -131,47 +131,48 @@ footer{color:var(--muted);font-size:.86rem;border-top:1px solid var(--rule);padd
 const TOTAL = 21;
 // [phrase on the card, episodes it appeared in, note for the tape]
 const POOL = [
-  ["By the way…", 21, "132 times across the set. The gimme square."],
-  ["Essentially", 18, "71 times."],
-  ["“…in history”", 17, "The biggest, worst or greatest anything in history."],
-  ["First off…", 16, ""],
-  ["Anyways…", 14, "52 times, always with the s."],
-  ["Young men", 14, "46 mentions."],
-  ["Quite frankly", 14, ""],
+  ["By the way…", 20, "142 times across the set. The gimme square."],
+  ["Essentially", 19, "78 times."],
+  ["“…is the following.”", 17, "New. The setup line before a numbered point."],
+  ["First off…", 15, ""],
+  ["“…in history”", 14, "The biggest, worst or greatest anything in history."],
+  ["Anyways…", 14, "62 times, always with the s."],
+  ["Quite frankly", 13, ""],
+  ["My prediction is…", 13, ""],
+  ["A ton of money", 13, "Counted as any “a ton of”."],
   ["I would argue…", 12, ""],
-  ["My prediction is…", 12, ""],
-  ["A ton of money", 11, "Counted as any “a ton of”."],
+  ["Young men", 10, "39 mentions."],
   ["Shareholder value", 10, "29 mentions, usually being destroyed."],
-  ["Wealth tax / progressive taxation", 10, ""],
-  ["The reality is…", 9, ""],
   ["This notion of…", 9, ""],
-  ["A penis joke", 8, "Viagra counts."],
-  ["Calls someone a traitor", 8, ""],
+  ["In my view", 9, ""],
+  ["Wealth tax / progressive taxation", 8, ""],
+  ["“…times earnings”", 8, "Any valuation multiple."],
+  ["The reality is…", 7, ""],
   ["Idolatry of innovators", 7, "Sometimes idolatry of the dollar."],
-  ["In my view", 7, ""],
-  ["“…times earnings”", 7, "Any valuation multiple."],
+  ["I’ve said this over and over", 7, ""],
+  ["A penis joke", 6, "Viagra counts."],
+  ["Calls someone a traitor", 6, ""],
   ["“Distinct of…”", 6, "He means “aside from”."],
-  ["I’ve been on seven public boards", 6, "10 times, sometimes “a bunch of” boards."],
-  ["Have at it", 6, ""],
-  ["Existential threat", 6, ""],
-  ["Hands down", 6, ""],
-  ["I’ve said this over and over", 6, ""],
-  ["“Gangster” as a compliment", 5, ""],
-  ["If you will", 5, ""],
-  ["To a certain extent", 5, ""],
-  ["Power corrupts, absolute power absolutely corrupts", 4, "The adage ends “corrupts absolutely”."],
+  ["Here’s the bottom line", 6, ""],
+  ["“…has been nationalized”", 5, "New. Nvidia, Intel, US Steel: 25 mentions."],
+  ["I’ve been on seven public boards", 5, "Sometimes “a bunch of” boards."],
+  ["Have at it", 5, ""],
+  ["Existential threat", 5, ""],
+  ["Hands down", 5, ""],
+  ["If you will", 4, ""],
   ["Peace out", 4, "What billionaires do to Florida."],
-  ["Full stop.", 4, ""],
-  ["Here’s the bottom line", 4, ""],
-  ["Stuffing a rabbit in the hat", 3, "The trick is pulling one out."]
+  ["To a certain extent", 3, ""],
+  ["Power corrupts, absolute power absolutely corrupts", 3, "The adage ends “corrupts absolutely”."],
+  ["Full stop.", 3, ""],
+  ["Stuffing a rabbit in the hat", 2, "The trick is pulling one out."]
 ];
 const FREE = ["[clears throat]", "free"];
 
 const grid = document.getElementById('grid'), statusEl = document.getElementById('status');
 let state = { order: [], marks: [] };
 
-function save(){ try{ localStorage.setItem('scottbingo', JSON.stringify(state)); }catch(e){} }
-function load(){ try{ const s = JSON.parse(localStorage.getItem('scottbingo')); if(s && s.order && s.order.length===25 && s.order.every(i=>i===-1 || (i>=0 && i<POOL.length))) return s; }catch(e){} return null; }
+function save(){ try{ localStorage.setItem('scottbingo-v2', JSON.stringify(state)); }catch(e){} }
+function load(){ try{ const s = JSON.parse(localStorage.getItem('scottbingo-v2')); if(s && s.order && s.order.length===25 && s.order.every(i=>i===-1 || (i>=0 && i<POOL.length))) return s; }catch(e){} return null; }
 
 function deal(){
   const idx = POOL.map((_,i)=>i);
